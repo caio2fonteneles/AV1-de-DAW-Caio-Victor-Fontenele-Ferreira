@@ -1,0 +1,26 @@
+
+CREATE DATABASE waterfalls;
+
+USE waterfalls;
+
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE perguntas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    desafio VARCHAR(150) NOT NULL,
+    pergunta TEXT NOT NULL,
+    tipo ENUM('multipla', 'texto') NOT NULL,
+
+    opcao1 VARCHAR(255),
+    opcao2 VARCHAR(255),
+    opcao3 VARCHAR(255),
+    opcao4 VARCHAR(255),
+
+    correta INT,
+    resposta TEXT
+);
